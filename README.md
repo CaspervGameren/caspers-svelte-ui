@@ -72,7 +72,11 @@ Vitest is configured for unit tests and Svelte component tests; Playwright handl
 
 ## Package status
 
-The library is not presented here as a published package yet. Before publishing, the package name in `package.json` still needs to be reviewed, along with the exports, licence and installation instructions. The current package name is `svelte-components`; the repository name is `casper-svelte-ui`.
+The library is not presented here as a published package yet. Before publishing, the package name in `package.json` still needs to be reviewed, along with the exports and installation instructions. The current package name is `svelte-components`; the repository name is `casper-svelte-ui`.
+
+## Licence
+
+[MIT](LICENSE) © 2026 Casper van Gameren. The copyright and licence notices must be retained when distributing copies or substantial portions of the software.
 
 ## The toolkit
 
