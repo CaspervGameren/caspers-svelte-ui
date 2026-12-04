@@ -1,79 +1,86 @@
-# Svelte library
+<div align="center">
+  <img src="https://capsule-render.vercel.app/api?type=waving&amp;color=0:1f1f1f,100:00db92&amp;height=220&amp;section=header&amp;text=CASPER%20SVELTE%20UI&amp;fontSize=42&amp;fontColor=f5f5f5&amp;animation=fadeIn&amp;fontAlignY=38&amp;desc=Built%20to%20create.%20Made%20to%20reuse.&amp;descAlignY=60&amp;descSize=18" alt="Casper Svelte UI — Built to create. Made to reuse." width="100%" />
 
-Everything you need to build a Svelte library, powered by [`sv`](https://npmjs.com/package/sv).
+  <p>A personal collection of Svelte components, built one idea at a time.</p>
 
-Read more about creating a library [in the docs](https://svelte.dev/docs/kit/packaging).
+  <img src="https://img.shields.io/badge/Svelte-1f1f1f?style=for-the-badge&amp;logo=svelte&amp;logoColor=00db92" alt="Svelte" />
+  <img src="https://img.shields.io/badge/TypeScript-1f1f1f?style=for-the-badge&amp;logo=typescript&amp;logoColor=00db92" alt="TypeScript" />
+  <img src="https://img.shields.io/badge/Bun-1f1f1f?style=for-the-badge&amp;logo=bun&amp;logoColor=00db92" alt="Bun" />
+  <img src="https://img.shields.io/badge/Status-Work_in_progress-1f1f1f?style=for-the-badge&amp;labelColor=00db92&amp;color=1f1f1f" alt="Status: work in progress" />
 
-## Creating a project
+  <br />
+  <sub>Thoughtful components. Room to experiment. Always learning.</sub>
+</div>
 
-If you're seeing this, you've probably already done this step. Congrats!
+<br />
 
-```sh
-# create a new project in the current directory
-npx sv create
+## The idea
 
-# create a new project in my-app
-npx sv create my-app
-```
+Casper Svelte UI is a growing collection of reusable components for Svelte projects. It's a place to explore Svelte, build things I'd like to use, and gradually turn those ideas into a library others can use too.
 
-To recreate this project with the same configuration:
+The project is in its early stages. Components, APIs and package details can change as the library takes shape.
 
-```sh
-# recreate this project
-bun x sv@1.7.1 create --template library --types ts --add prettier eslint vitest="usages:unit,component" playwright="demo:no" tailwindcss="plugins:none" devtools="plugins:rolldown,vite,vitest" --install bun .
-```
+## Explore the project
 
-## Adding features
+The library and its playground live together:
 
-Add features to your project with `sv add`:
+| Location | Purpose |
+| :--- | :--- |
+| `src/lib` | Library components and their public exports |
+| `src/routes` | SvelteKit playground for previewing and documenting components |
+| `src/lib/index.ts` | Entry point for the library's exports |
 
-```sh
-npx sv add
-```
+The playground uses SvelteKit; the aim is to keep the shared components usable in plain Svelte projects too.
 
-For example, to add Tailwind CSS:
+## Get started
 
-```sh
-npx sv add tailwindcss
-```
-
-## Developing
-
-Once you've created a project and installed dependencies with `npm install` (or `pnpm install` or `yarn`), start a development server:
+Clone the repository, enter the project folder, and run:
 
 ```sh
-npm run dev
+# Install dependencies
+bun install
 
-# or start the server and open the app in a new browser tab
-npm run dev -- --open
+# Install Chromium for browser-based tests
+bunx playwright install chromium
+
+# Start the playground
+bun run dev
 ```
 
-Everything inside `src/lib` is part of your library, everything inside `src/routes` can be used as a showcase or preview app.
+Open the local address printed in your terminal. Chromium is installed on your machine, not committed to the repository. A different machine or CI runner needs its own compatible browser installation.
 
-## Building
+## Command centre
 
-To build your library:
+| Command | What it does |
+| :--- | :--- |
+| `bun run dev` | Start the development playground |
+| `bun run check` | Check Svelte and TypeScript |
+| `bun run lint` | Check formatting and lint rules |
+| `bun run format` | Format project files |
+| `bun run test:unit` | Run Vitest in watch mode |
+| `bun run test:e2e` | Install Playwright browsers and run end-to-end tests |
+| `bun run test` | Run Vitest once, then end-to-end tests |
+| `bun run prepack` | Prepare the library package and check it with publint |
+| `bun run build` | Build the playground and prepare the library package |
+| `bun run preview` | Preview the production playground locally |
 
-```sh
-npm pack
-```
+The generated `test:e2e` script runs `playwright install` without a browser name, so it may download additional browsers. The generated `test` script currently calls npm internally, even when invoked with Bun.
 
-To create a production version of your showcase app:
+## Testing
 
-```sh
-npm run build
-```
+Vitest is configured for unit tests and Svelte component tests; Playwright handles end-to-end tests. The project includes generated example tests to explore as the library grows.
 
-You can preview the production build with `npm run preview`.
+## Package status
 
-> To deploy your app, you may need to install an [adapter](https://svelte.dev/docs/kit/adapters) for your target environment.
+The library is not presented here as a published package yet. Before publishing, the package name in `package.json` still needs to be reviewed, along with the exports, licence and installation instructions. The current package name is `svelte-components`; the repository name is `casper-svelte-ui`.
 
-## Publishing
+## The toolkit
 
-Go into the `package.json` and give your package the desired name through the `"name"` option. Also consider adding a `"license"` field and point it to a `LICENSE` file which you can create from a template (one popular option is the [MIT license](https://opensource.org/license/mit/)).
+[Svelte](https://svelte.dev/) · [TypeScript](https://www.typescriptlang.org/) · [Bun](https://bun.sh/) · [Tailwind CSS](https://tailwindcss.com/) · [Vitest](https://vitest.dev/) · [Playwright](https://playwright.dev/) · [Svelte packaging](https://svelte.dev/docs/kit/packaging)
 
-To publish your library to [npm](https://www.npmjs.com):
+---
 
-```sh
-npm publish
-```
+<div align="center">
+  <sub>Designed with curiosity. Built to keep growing.</sub>
+  <img src="https://capsule-render.vercel.app/api?type=waving&amp;color=0:00db92,100:1f1f1f&amp;height=100&amp;section=footer" alt="" width="100%" />
+</div>
